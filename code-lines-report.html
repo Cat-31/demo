@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目代码行数统计报告</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --surface: #ffffff; --border: #e5e9f0; --text: #1f2937;
+    --muted: #6b7280; --accent: #2563eb; --shadow: 0 1px 3px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.04);
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size:14px; line-height:1.6; }
+  .wrap { max-width:1080px; margin:0 auto; padding:40px 24px 64px; }
+  header { margin-bottom:28px; }
+  h1 { font-size:26px; margin:0 0 8px; letter-spacing:-.02em; }
+  .meta { color:var(--muted); font-size:13px; }
+  .meta code { background:#eef2f7; padding:2px 6px; border-radius:5px; font-size:12px; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:28px; }
+  @media (max-width:760px) { .cards { grid-template-columns:repeat(2,1fr); } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:var(--shadow); }
+  .card-label { color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.03em; }
+  .card-value { font-size:30px; font-weight:700; letter-spacing:-.03em; margin:4px 0 2px; font-variant-numeric:tabular-nums; }
+  .card-sub { color:var(--muted); font-size:12px; }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; box-shadow:var(--shadow); margin-bottom:20px; }
+  .panel h2 { font-size:16px; margin:0 0 18px; }
+  .cat-row + .cat-row { margin-top:16px; }
+  .cat-head { display:flex; align-items:center; gap:8px; margin-bottom:7px; }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; }
+  .cat-name { font-weight:600; }
+  .cat-meta { margin-left:auto; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  .bar { height:8px; background:#f1f5f9; border-radius:99px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:99px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; padding:0 10px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th.num, td.num { text-align:right; }
+  td { padding:10px; border-bottom:1px solid #f1f4f8; font-size:13px; }
+  tr:last-child td { border-bottom:none; }
+  .file { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; word-break:break-all; }
+  .strong { font-weight:700; }
+  .muted { color:#9ca3af; }
+  .tag { display:inline-block; background:#eff6ff; color:#1d4ed8; border-radius:5px; padding:1px 7px; font-size:11px; white-space:nowrap; }
+  .tag.binary { background:#f3f4f6; color:#6b7280; }
+  .size { color:var(--muted); font-size:12px; white-space:nowrap; }
+  .share { min-width:130px; }
+  .mini-bar { display:inline-block; width:70px; height:6px; background:#f1f5f9; border-radius:99px; overflow:hidden; vertical-align:middle; margin-right:7px; }
+  .mini-bar div { height:100%; border-radius:99px; }
+  .pct { color:var(--muted); font-size:12px; }
+  tfoot td { font-weight:700; border-top:2px solid var(--border); border-bottom:none; background:#fafbfd; }
+  .note { color:var(--muted); font-size:12px; line-height:1.8; }
+  .note li { margin-bottom:3px; }
+  footer { text-align:center; color:#9ca3af; font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>项目代码行数统计报告</h1>
+    <div class="meta">仓库路径 <code>/Users/weekend/工作/xxx/workbuddy/demo</code> · 生成时间 2026-12-03 00:12:26 · 统计范围：Git 已跟踪文件（基于工作区当前内容）</div>
+  </header>
+
+  <section class="cards"><div class="card"><div class="card-label">受版本控制文件</div><div class="card-value">11</div><div class="card-sub">其中 1 个二进制文件</div></div>
+<div class="card"><div class="card-label">文本总行数</div><div class="card-value">558</div><div class="card-sub">所有文本文件行数之和</div></div>
+<div class="card"><div class="card-label">有效代码行</div><div class="card-value">302</div><div class="card-sub">占比 54.1%</div></div>
+<div class="card"><div class="card-label">注释行</div><div class="card-value">171</div><div class="card-sub">占比 30.6%</div></div>
+<div class="card"><div class="card-label">空行</div><div class="card-value">85</div><div class="card-sub">占比 15.2%</div></div>
+<div class="card"><div class="card-label">Java 代码行</div><div class="card-value">115</div><div class="card-sub">3 个文件 / 共 161 行</div></div></section>
+
+  <section class="panel">
+    <h2>按类别分布（总行数）</h2>
+    <div class="cat-row"><div class="cat-head"><span class="dot" style="background:#2563eb"></span><span class="cat-name">Java 源码</span><span class="cat-meta">3 个文件 · 161 行 · 28.9%</span></div><div class="bar"><div class="bar-fill" style="width:28.85%;background:#2563eb"></div></div></div>
+<div class="cat-row"><div class="cat-head"><span class="dot" style="background:#7c3aed"></span><span class="cat-name">构建脚本</span><span class="cat-meta">5 个文件 · 382 行 · 68.5%</span></div><div class="bar"><div class="bar-fill" style="width:68.46%;background:#7c3aed"></div></div></div>
+<div class="cat-row"><div class="cat-head"><span class="dot" style="background:#0891b2"></span><span class="cat-name">配置与资源</span><span class="cat-meta">1 个文件 · 1 行 · 0.2%</span></div><div class="bar"><div class="bar-fill" style="width:0.18%;background:#0891b2"></div></div></div>
+<div class="cat-row"><div class="cat-head"><span class="dot" style="background:#d97706"></span><span class="cat-name">文档</span><span class="cat-meta">1 个文件 · 14 行 · 2.5%</span></div><div class="bar"><div class="bar-fill" style="width:2.51%;background:#d97706"></div></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>逐文件明细</h2>
+    <table>
+      <thead><tr>
+        <th>文件</th><th>类型</th><th class="num">总行数</th><th class="num">代码行</th>
+        <th class="num">注释行</th><th class="num">空行</th><th>大小</th><th>占比</th>
+      </tr></thead>
+      <tbody><tr><td class="file">gradlew</td><td><span class="tag">Shell</span></td><td class="num strong">252</td><td class="num">105</td><td class="num">119</td><td class="num">28</td><td class="size">8.6 KB</td><td class="share"><div class="mini-bar"><div style="width:45.16%;background:#2563eb"></div></div><span class="pct">45.2%</span></td></tr>
+<tr><td class="file">src/main/java/com/example/demo/VulnerableDemo.java</td><td><span class="tag">Java</span></td><td class="num strong">135</td><td class="num">97</td><td class="num">20</td><td class="num">18</td><td class="size">5.7 KB</td><td class="share"><div class="mini-bar"><div style="width:24.19%;background:#7c3aed"></div></div><span class="pct">24.2%</span></td></tr>
+<tr><td class="file">gradlew.bat</td><td><span class="tag">Batch</span></td><td class="num strong">94</td><td class="num">41</td><td class="num">32</td><td class="num">21</td><td class="size">2.8 KB</td><td class="share"><div class="mini-bar"><div style="width:16.85%;background:#0891b2"></div></div><span class="pct">16.8%</span></td></tr>
+<tr><td class="file">build.gradle</td><td><span class="tag">Gradle</span></td><td class="num strong">28</td><td class="num">23</td><td class="num">0</td><td class="num">5</td><td class="size">0.5 KB</td><td class="share"><div class="mini-bar"><div style="width:5.02%;background:#d97706"></div></div><span class="pct">5.0%</span></td></tr>
+<tr><td class="file">HELP.md</td><td><span class="tag">Markdown</span></td><td class="num strong">14</td><td class="num">9</td><td class="num">0</td><td class="num">5</td><td class="size">0.5 KB</td><td class="share"><div class="mini-bar"><div style="width:2.51%;background:#059669"></div></div><span class="pct">2.5%</span></td></tr>
+<tr><td class="file">src/main/java/com/example/demo/DemoApplication.java</td><td><span class="tag">Java</span></td><td class="num strong">13</td><td class="num">9</td><td class="num">0</td><td class="num">4</td><td class="size">0.3 KB</td><td class="share"><div class="mini-bar"><div style="width:2.33%;background:#e11d48"></div></div><span class="pct">2.3%</span></td></tr>
+<tr><td class="file">src/test/java/com/example/demo/DemoApplicationTests.java</td><td><span class="tag">Java</span></td><td class="num strong">13</td><td class="num">9</td><td class="num">0</td><td class="num">4</td><td class="size">0.2 KB</td><td class="share"><div class="mini-bar"><div style="width:2.33%;background:#4f46e5"></div></div><span class="pct">2.3%</span></td></tr>
+<tr><td class="file">gradle/wrapper/gradle-wrapper.properties</td><td><span class="tag">Properties</span></td><td class="num strong">7</td><td class="num">7</td><td class="num">0</td><td class="num">0</td><td class="size">0.2 KB</td><td class="share"><div class="mini-bar"><div style="width:1.25%;background:#0f766e"></div></div><span class="pct">1.3%</span></td></tr>
+<tr><td class="file">settings.gradle</td><td><span class="tag">Gradle</span></td><td class="num strong">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="size">0.0 KB</td><td class="share"><div class="mini-bar"><div style="width:1.00%;background:#b45309"></div></div><span class="pct">0.2%</span></td></tr>
+<tr><td class="file">src/main/resources/application.properties</td><td><span class="tag">Properties</span></td><td class="num strong">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="size">0.0 KB</td><td class="share"><div class="mini-bar"><div style="width:1.00%;background:#334155"></div></div><span class="pct">0.2%</span></td></tr>
+<tr><td class="file">gradle/wrapper/gradle-wrapper.jar</td><td><span class="tag binary">二进制</span></td><td class="num muted">—</td><td class="num muted">—</td><td class="num muted">—</td><td class="num muted">—</td><td class="size">42.6 KB</td><td class="share"><span class="pct muted">不计入</span></td></tr></tbody>
+      <tfoot><tr>
+        <td>合计（文本文件）</td><td></td><td class="num">558</td><td class="num">302</td>
+        <td class="num">171</td><td class="num">85</td><td></td><td>100%</td>
+      </tr></tfoot>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>统计口径说明</h2>
+    <ul class="note">
+      <li>仅统计 <code>git ls-files</code> 列出的已跟踪文件；二进制文件（如 gradle-wrapper.jar）不计入行数，只在明细中标注。</li>
+      <li>代码行 = 总行数 − 空行 − 注释行；总行数按换行后的实际行数计（不含文件末尾空串）。</li>
+      <li>注释识别：Java / Gradle 识别 <code>//</code> 与 <code>/* */</code>，Shell / properties 识别 <code>#</code>（properties 含 <code>!</code>），BAT 识别 <code>REM</code>；Markdown 的 <code>#</code> 标题视为正文。</li>
+      <li>仅统计整行注释与块注释，不计行尾内联注释；字符串中的注释符号可能造成极少量偏差。</li>
+    </ul>
+  </section>
+
+  <footer>由 WorkBuddy 自动生成 · code-lines-report.html</footer>
+</div>
+</body>
+</html>
