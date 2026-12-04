@@ -17,8 +17,18 @@ repositories {
 	mavenCentral()
 }
 
+// 1. 启用依赖锁定，让 Gradle 生成 Trivy SCA 所需的 gradle.lockfile
+dependencyLocking {
+	lockAllConfigurations()
+}
+
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter'
+
+	// 2. 引入存在已知高危漏洞的依赖（示例：CVE-2021-44228 Log4Shell），用于模拟 SCA 检出风险
+	// 注意：仅加 platform(...) 不会直接触发漏洞告警，必须让实际漏洞构件进入依赖树
+	implementation 'org.apache.logging.log4j:log4j-core:2.14.1'
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
